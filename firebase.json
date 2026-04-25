@@ -1,0 +1,23 @@
+{
+  "firestore": {
+    "indexes": [
+      {
+        "collectionGroup": "vitals",
+        "queryScope": "COLLECTION",
+        "fields": [
+          { "fieldPath": "userId", "order": "ASCENDING" },
+          { "fieldPath": "createdAt", "order": "DESCENDING" }
+        ]
+      },
+      {
+        "collectionGroup": "taskCompletions",
+        "queryScope": "COLLECTION",
+        "fields": [
+          { "fieldPath": "userId", "order": "ASCENDING" },
+          { "fieldPath": "vitalsId", "order": "ASCENDING" }
+        ]
+      }
+    ],
+    "rules": "firestore.rules"
+  }
+}

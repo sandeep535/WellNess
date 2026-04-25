@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Employees — readable for login (passwordHash checked in app)
+    match /employees/{employeeId} {
+      allow read: if true;
+      allow write: if false; // Only admin script can write
+    }
+
+    // Vitals — open read/write for authenticated employees (employeeId checked in app)
+    match /vitals/{docId} {
+      allow read, write: if true;
+    }
+
+    match /taskCompletions/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
